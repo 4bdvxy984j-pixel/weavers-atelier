@@ -1,0 +1,24 @@
+name: Setup Project Directories
+
+on: [push, workflow_dispatch]  # runs on push, and manually if needed
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create directory structure
+        run: |
+          mkdir -p WeaversAtelier/games_data
+          mkdir -p WeaversAtelier/templates/admin
+          mkdir -p WeaversAtelier/templates/games
+          mkdir -p WeaversAtelier/static/css
+          mkdir -p WeaversAtelier/static/js
+          mkdir -p WeaversAtelier/static/gen_bg
+          mkdir -p WeaversAtelier/logs
+          mkdir -p WeaversAtelier/backups
+
+      - name: Verify directories
+        run: ls -la WeaversAtelier/
